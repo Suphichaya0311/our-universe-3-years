@@ -4,33 +4,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Our Little Universe</title>
+  <title>Our Little Universe | Oil & Fowin</title>
 
   <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .portal-page {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portal {
+      width: min(68vw, 280px);
+      height: min(68vw, 340px);
+      min-width: 210px;
+      min-height: 260px;
+      position: relative;
+      margin: 35px auto 15px;
+      border: 2px solid rgba(255,255,255,.7);
+      border-radius: 50% 50% 12px 12px;
+      background:
+        radial-gradient(ellipse at center,
+          rgba(255,255,255,.5),
+          rgba(194,151,225,.18) 45%,
+          rgba(31,22,55,.7) 75%);
+      box-shadow:
+        0 0 20px #dcb9ff,
+        0 0 55px rgba(220,185,255,.65),
+        inset 0 0 35px rgba(255,255,255,.25);
+      animation: portalGlow 3s ease-in-out infinite alternate;
+    }
+
+    .portal::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50% 50% 8px 8px;
+      background:
+        radial-gradient(circle at 50% 35%,
+          rgba(255,255,255,.65),
+          transparent 20%),
+        linear-gradient(180deg,
+          rgba(190,154,230,.15),
+          rgba(32,22,60,.6));
+    }
+
+    .portal::after {
+      content: "✦";
+      position: absolute;
+      top: 42%;
+      left: 46%;
+      font-size: 32px;
+      color: white;
+      text-shadow: 0 0 20px white;
+      animation: sparkle 2s infinite;
+    }
+
+    @keyframes portalGlow {
+      from {
+        filter: brightness(.9);
+        transform: scale(1);
+      }
+      to {
+        filter: brightness(1.2);
+        transform: scale(1.025);
+      }
+    }
+
+    @keyframes sparkle {
+      0%,100% { opacity: .5; transform: scale(.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    .portal-page.leaving {
+      animation: leavePage 1.3s ease forwards;
+    }
+
+    @keyframes leavePage {
+      to {
+        opacity: 0;
+        transform: scale(1.08);
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <main class="page portal-page fade-in" id="portalPage">
 
-  <main class="page fade-in">
+    <p class="subtitle">A LITTLE WORLD MADE FOR US</p>
 
-    <h1 class="title">
-      OUR LITTLE UNIVERSE
-    </h1>
+    <div class="portal"></div>
 
-    <p class="subtitle">
-      OIL ♡ FOWIN
+    <h1 class="title">OUR LITTLE UNIVERSE</h1>
+
+    <p class="subtitle">OIL ♡ FOWIN</p>
+
+    <p style="margin-top:16px; letter-spacing:3px;">
+      THREE YEARS, ONE UNIVERSE
     </p>
 
-    <p style="margin-top:20px;">
-      3 YEARS TOGETHER
-    </p>
+    <button class="glass-button" id="openDoor">
+      OPEN THE DOOR ✦
+    </button>
 
-    <a href="home.html" class="glass-button">
-      OPEN THE DOOR
-    </a>
+    <p style="margin-top:30px; font-size:12px; opacity:.7;">
+      20 DECEMBER 2026
+    </p>
 
   </main>
 
+  <script>
+    const openButton = document.getElementById("openDoor");
+    const portalPage = document.getElementById("portalPage");
+
+    openButton.addEventListener("click", () => {
+      openButton.disabled = true;
+      portalPage.classList.add("leaving");
+
+      setTimeout(() => {
+        window.location.href = "home.html";
+      }, 1300);
+    });
+  </script>
 </body>
 </html>
