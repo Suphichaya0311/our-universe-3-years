@@ -1,11 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#30213f">
   <title>Our Universe — OIL & FOWIN</title>
-  <link rel="stylesheet" href="css/style.css">
 
   <style>
     * {
@@ -19,30 +19,27 @@
     }
 
     body {
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 48%, #765b86 0%, #483052 48%, #251b38 100%);
       color: #fff5ff;
+      font-family: Georgia, serif;
+      background:
+        radial-gradient(ellipse at 50% 40%,
+          #80658e 0%, #51385f 48%, #251b38 100%);
     }
 
-    .universe-home {
-      width: 100%;
-      height: 100vh;
-      height: 100svh;
-      min-height: 0;
-      padding: 14px 16px;
+    .home {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 24px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
       position: relative;
       overflow: hidden;
-      gap: 0;
+      text-align: center;
     }
 
-    /* พื้นหลังดาว */
-    .universe-home::before {
+    .home::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -54,127 +51,161 @@
         radial-gradient(2px 2px at 88% 75%, white 70%, transparent),
         radial-gradient(1.5px 1.5px at 52% 12%, white 70%, transparent),
         radial-gradient(1.5px 1.5px at 65% 88%, white 70%, transparent);
-      opacity: .65;
+      opacity: .7;
+    }
+
+    .content {
+      width: min(100%, 850px);
+      position: relative;
+      z-index: 1;
     }
 
     .eyebrow {
-      position: relative;
-      z-index: 1;
       color: #e9c9e5;
+      font-size: 11px;
       letter-spacing: 5px;
-      font-size: 12px;
       margin: 0 0 10px;
     }
 
-    .main-heading {
-      position: relative;
-      z-index: 1;
-      color: #fff5ff;
-      font-family: Georgia, serif;
-      font-size: clamp(34px, 5.5vw, 64px);
-      letter-spacing: 2px;
-      line-height: 1.08;
+    h1 {
+      font-size: clamp(38px, 6vw, 68px);
+      letter-spacing: 3px;
+      line-height: 1.1;
       margin: 0;
-      text-shadow: 0 0 25px #e9c9ff;
+      text-shadow: 0 0 28px #e9c9ff;
     }
 
-    .couple-name {
-      position: relative;
-      z-index: 1;
+    .couple {
       color: #f2cce8;
       letter-spacing: 5px;
-      margin: 10px 0 4px;
-      font-size: 15px;
+      font-size: 14px;
+      margin: 10px 0 8px;
     }
 
-    .anniversary-date {
-      position: relative;
-      z-index: 1;
-      color: #eee0f5;
-      letter-spacing: 3px;
-      font-size: 12px;
-      margin: 0 0 14px;
+    .date-label {
+      color: #e8c9e7;
+      letter-spacing: 4px;
+      font-size: 10px;
+      margin-bottom: 6px;
     }
 
-    /* กรอบรูปหลัก */
-    .photo-frame {
-      position: relative;
-      z-index: 1;
-      width: min(190px, 26vh, 42vw);
-      aspect-ratio: 4 / 5;
-      flex: 0 1 auto;
-      border: 1px solid rgba(255,255,255,.65);
-      border-radius: 150px 150px 22px 22px;
-      background:
-        radial-gradient(circle at 50% 35%,
-          rgba(255,255,255,.3), transparent 45%),
-        linear-gradient(145deg, #a88bb8, #49375f 65%, #29203f);
-      box-shadow:
-        0 0 25px rgba(231,196,255,.3),
-        inset 0 0 25px rgba(255,255,255,.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #f8eafa;
-      margin: 2px 0 12px;
-      padding: 15px;
-      font-family: Georgia, serif;
+    .date {
+      color: #fff3ff;
+      font-size: clamp(19px, 3vw, 25px);
       letter-spacing: 2px;
-      font-size: 12px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px rgba(255,220,255,.4);
+    }
+
+    .photo-gallery {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(10px, 3vw, 28px);
+      margin: 0 auto 20px;
+    }
+
+    .side-photo {
+      width: clamp(76px, 13vw, 125px);
+      aspect-ratio: 3 / 4;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 0 22px rgba(231,196,255,.3);
+    }
+
+    .main-photo {
+      width: clamp(150px, 25vw, 220px);
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,.85);
+      border-radius: 150px 150px 22px 22px;
+      padding: 5px;
+      background: rgba(255,255,255,.12);
+      box-shadow:
+        0 0 18px rgba(255,255,255,.35),
+        0 0 42px rgba(231,196,255,.4);
     }
 
     .counter-title {
-      position: relative;
-      z-index: 1;
       color: #e9c9e5;
-      letter-spacing: 3px;
-      font-size: 11px;
-      margin-bottom: 8px;
+      letter-spacing: 4px;
+      font-size: 10px;
+      margin-bottom: 10px;
     }
 
     .counter {
-      position: relative;
-      z-index: 1;
       display: flex;
       justify-content: center;
-      align-items: center;
-      gap: clamp(12px, 3vw, 25px);
-      color: white;
-      flex-wrap: nowrap;
+      gap: clamp(14px, 4vw, 35px);
     }
 
     .counter-item strong {
       display: block;
-      font-family: Georgia, serif;
-      font-size: clamp(22px, 3.5vw, 34px);
+      font-size: clamp(23px, 4vw, 36px);
       font-weight: normal;
       font-variant-numeric: tabular-nums;
     }
 
     .counter-item span {
+      display: block;
+      color: #dfcce9;
       font-size: 9px;
       letter-spacing: 2px;
-      color: #d9c5e5;
+      margin-top: 3px;
     }
 
-    .home-footer {
-      position: relative;
-      z-index: 1;
-      color: #d9c5e5;
-      font-family: Georgia, serif;
+    .footer {
+      color: #e5d1eb;
       font-style: italic;
       font-size: 12px;
-      margin-top: 12px;
+      margin: 15px 0 10px;
     }
 
-    /* หน้าจอมือถือ */
+    .heart {
+      color: #f3d5ed;
+      letter-spacing: 5px;
+      font-size: 14px;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      color: #fff5ff;
+      border: 1px solid rgba(255,255,255,.4);
+      background: rgba(255,255,255,.09);
+      padding: 9px 15px;
+      border-radius: 30px;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .navigation a:hover {
+      background: rgba(255,255,255,.2);
+    }
+
     @media (max-width: 480px) {
-      .main-heading {
-        font-size: clamp(30px, 9vw, 44px);
+      .home {
+        padding: 16px 10px;
       }
 
-      .couple-name {
-        font-size: 13px;
+      .photo-gallery {
+        gap: 8px;
+      }
+
+      .side-photo {
+        width: 20vw;
+      }
+
+      .main-photo {
+        width: 39vw;
       }
 
       .counter {
@@ -188,94 +219,122 @@
       .counter-item span {
         font-size: 8px;
       }
-    }
 
-    /* หน้าจอที่มีความสูงน้อย */
-    @media (max-height: 650px) {
-      .universe-home {
-        padding: 8px 12px;
+      .navigation {
+        gap: 6px;
       }
 
-      .eyebrow {
-        margin-bottom: 5px;
-      }
-
-      .couple-name {
-        margin-top: 5px;
-      }
-
-      .anniversary-date {
-        margin-bottom: 8px;
-      }
-
-      .photo-frame {
-        width: min(145px, 21vh, 35vw);
-        margin-bottom: 7px;
-      }
-
-      .counter-title {
-        margin-bottom: 4px;
-      }
-
-      .home-footer {
-        margin-top: 6px;
+      .navigation a {
+        padding: 8px 11px;
+        font-size: 9px;
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
+    @media (max-height: 720px) {
+      .home {
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .date {
+        margin-bottom: 10px;
+      }
+
+      .photo-gallery {
+        margin-bottom: 12px;
+      }
+
+      .main-photo {
+        width: min(190px, 24svh);
+      }
+
+      .side-photo {
+        width: min(105px, 15svh);
+      }
+
+      .footer {
+        margin: 8px 0;
+      }
+
+      .navigation {
+        margin-top: 10px;
       }
     }
   </style>
 </head>
 
 <body>
-  <main class="universe-home">
+  <main class="home">
+    <section class="content">
 
-    <!-- ✏️ แก้ข้อความหน้า HOME ได้ตรงนี้ -->
-    <div class="eyebrow">WELCOME TO OUR WORLD</div>
+      <!-- ✏️ ข้อความหน้า HOME -->
+      <p class="eyebrow">THREE YEARS TOGETHER</p>
 
-    <h1 class="main-heading">OUR UNIVERSE</h1>
+      <h1>OUR UNIVERSE</h1>
 
-    <div class="couple-name">OIL ♡ FOWIN</div>
+      <p class="couple">OIL ♡ FOWIN</p>
 
-    <div class="anniversary-date">20 DECEMBER 2026</div>
+      <div class="date-label">OUR ANNIVERSARY</div>
+      <div class="date">20 ธันวาคม 2569</div>
 
-    <!-- รูปหลัก ใส่รูปจริงในขั้นตอนจัดการรูปภาพ -->
-    <div class="photo-frame">
-      OUR LITTLE UNIVERSE
-    </div>
+      <!-- รูปจริงจากโฟลเดอร์ assets/images -->
+      <div class="photo-gallery">
 
-    <div class="counter-title">OUR TIME TOGETHER</div>
+        <img
+          class="side-photo"
+          src="assets/images/memory65.jpg"
+          alt="Our memory">
 
-    <div class="counter">
-      <div class="counter-item">
-        <strong id="days">---</strong>
-        <span>DAYS</span>
+        <img
+          class="main-photo"
+          src="assets/images/memory61.jpg"
+          alt="Our special memory">
+
+        <img
+          class="side-photo"
+          src="assets/images/memory02.jpg"
+          alt="Our memory">
+
       </div>
 
-      <div class="counter-item">
-        <strong id="hours">--</strong>
-        <span>HOURS</span>
+      <div class="counter-title">OUR TIME TOGETHER</div>
+
+      <div class="counter">
+        <div class="counter-item">
+          <strong id="days">---</strong>
+          <span>DAYS</span>
+        </div>
+
+        <div class="counter-item">
+          <strong id="hours">--</strong>
+          <span>HOURS</span>
+        </div>
+
+        <div class="counter-item">
+          <strong id="minutes">--</strong>
+          <span>MINUTES</span>
+        </div>
+
+        <div class="counter-item">
+          <strong id="seconds">--</strong>
+          <span>SECONDS</span>
+        </div>
       </div>
 
-      <div class="counter-item">
-        <strong id="minutes">--</strong>
-        <span>MINUTES</span>
-      </div>
+      <p class="footer">
+        Three years, countless memories, one universe.
+      </p>
 
-      <div class="counter-item">
-        <strong id="seconds">--</strong>
-        <span>SECONDS</span>
-      </div>
-    </div>
+      <div class="heart">✦ ♡ ✦</div>
 
-    <div class="home-footer">
-      Three years, countless memories, one universe.
-    </div>
+      <!-- ลิงก์ไปหน้าต่าง ๆ -->
+      <nav class="navigation">
+        <a href="memories.html">OUR MEMORIES</a>
+        <a href="letter.html">OUR LETTER</a>
+        <a href="song.html">OUR SONG</a>
+      </nav>
 
+    </section>
   </main>
 
   <script>
