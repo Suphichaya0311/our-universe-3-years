@@ -1,174 +1,200 @@
 
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Little Universe | Oil & Fowin</title>
-
+  <title>Our Universe — OIL & FOWIN</title>
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    .portal-page {
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 48%, #765b86 0%, #483052 48%, #251b38 100%);
+      color: #fff5ff;
+    }
+
+    .portal {
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 0;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(10px, 2vh, 20px);
+      text-align: center;
       position: relative;
       overflow: hidden;
     }
 
-    .portal {
-      width: min(68vw, 280px);
-      height: min(68vw, 340px);
-      min-width: 210px;
-      min-height: 260px;
-      position: relative;
-      margin: 35px auto 15px;
-      border: 2px solid rgba(255,255,255,.7);
-      border-radius: 50% 50% 12px 12px;
-      background:
-        radial-gradient(ellipse at center,
-          rgba(255,255,255,.5),
-          rgba(194,151,225,.18) 45%,
-          rgba(31,22,55,.7) 75%);
-      box-shadow:
-        0 0 20px #dcb9ff,
-        0 0 55px rgba(220,185,255,.65),
-        inset 0 0 35px rgba(255,255,255,.25);
-      animation: portalGlow 3s ease-in-out infinite alternate;
-    }
-
+    /* แสงดาวด้านหลัง */
     .portal::before {
       content: "";
       position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(255,255,255,.55);
-      border-radius: 50% 50% 8px 8px;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, white 70%, transparent),
+        radial-gradient(2px 2px at 80% 22%, white 70%, transparent),
+        radial-gradient(2px 2px at 24% 68%, white 70%, transparent),
+        radial-gradient(2px 2px at 88% 75%, white 70%, transparent),
+        radial-gradient(1.5px 1.5px at 52% 12%, white 70%, transparent),
+        radial-gradient(1.5px 1.5px at 65% 88%, white 70%, transparent);
+      opacity: .65;
+    }
+
+    .portal-caption {
+      position: relative;
+      z-index: 1;
+      color: #e9c9e5;
+      font-size: clamp(11px, 1.5vw, 15px);
+      letter-spacing: 5px;
+      margin: 0;
+    }
+
+    .portalGlow {
+      width: min(340px, 65vw);
+      height: min(48svh, 410px);
+      min-height: 220px;
+      max-height: 410px;
+      flex-shrink: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid rgba(255, 238, 255, .85);
+      border-radius: 50% 50% 12px 12px;
       background:
-        radial-gradient(circle at 50% 35%,
-          rgba(255,255,255,.65),
-          transparent 20%),
-        linear-gradient(180deg,
-          rgba(190,154,230,.15),
-          rgba(32,22,60,.6));
+        radial-gradient(ellipse at 50% 42%,
+          rgba(255,255,255,.42),
+          rgba(207,174,226,.17) 35%,
+          rgba(61,39,82,.45) 75%);
+      box-shadow:
+        0 0 18px rgba(255,235,255,.75),
+        0 0 55px rgba(224,188,255,.55),
+        inset 0 0 35px rgba(255,255,255,.18);
+      z-index: 1;
     }
 
-    .portal::after {
-      content: "✦";
+    .portalGlow::before {
+      content: "";
       position: absolute;
-      top: 42%;
-      left: 46%;
-      font-size: 32px;
+      inset: 12px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 50% 50% 8px 8px;
+    }
+
+    .portal-star {
+      font-size: clamp(35px, 5vw, 52px);
       color: white;
-      text-shadow: 0 0 20px white;
-      animation: sparkle 2s infinite;
+      text-shadow: 0 0 25px white;
     }
 
-    @keyframes portalGlow {
-      from {
-        filter: brightness(.9);
-        transform: scale(1);
+    .portal-text {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(13px, 2vw, 17px);
+      letter-spacing: 3px;
+      color: #f9eaff;
+    }
+
+    .open-button {
+      position: relative;
+      z-index: 2;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 40px;
+      padding: 13px 30px;
+      background: rgba(255,255,255,.12);
+      color: white;
+      font-family: Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255,220,255,.2);
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+
+    .open-button:hover {
+      background: rgba(255,255,255,.25);
+      box-shadow: 0 0 28px rgba(255,220,255,.5);
+    }
+
+    .portal-footer {
+      position: relative;
+      z-index: 1;
+      color: #d9c5e5;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    @media (max-height: 650px) {
+      .portal {
+        gap: 8px;
+        padding: 10px;
       }
-      to {
-        filter: brightness(1.2);
-        transform: scale(1.025);
+
+      .portalGlow {
+        height: 38svh;
+        min-height: 170px;
+      }
+
+      .open-button {
+        padding: 10px 24px;
       }
     }
 
-    @keyframes sparkle {
-      0%,100% { opacity: .5; transform: scale(.8); }
-      50% { opacity: 1; transform: scale(1.3); }
-    }
-
-    .portal-page.leaving {
-      animation: leavePage 1.3s ease forwards;
-    }
-
-    @keyframes leavePage {
-      to {
-        opacity: 0;
-        transform: scale(1.08);
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
       }
     }
-    /* ปรับหน้าเปิดเว็บให้พอดีกับหน้าจอ */
-html, body {
-  margin: 0;
-  min-height: 100%;
-}
-
-.portal {
-  height: 100vh;
-  height: 100svh;
-  min-height: 0;
-  box-sizing: border-box;
-  overflow: hidden;
-  padding: clamp(12px, 2.5vh, 24px) 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(8px, 1.8vh, 18px);
-}
-
-/* ลดขนาดประตูให้สมดุลกับจอ */
-.portalGlow {
-  max-height: 48vh;
-  max-width: min(42vw, 380px);
-}
-
-/* ปรับหัวข้อให้ย่อขยายตามหน้าจอ */
-.portal h1 {
-  font-size: clamp(2rem, 6.5vw, 5rem);
-  line-height: 1.05;
-  margin: 0;
-  text-align: center;
-}
-
-/* ป้องกันข้อความและปุ่มดันหน้าให้ยาวเกินจอ */
-.portal p {
-  margin: 0;
-  text-align: center;
-}
-
-.portal button {
-  margin-top: clamp(8px, 1.5vh, 16px);
-}
   </style>
 </head>
 
 <body>
-  <main class="page portal-page fade-in" id="portalPage">
+  <main class="portal">
 
-    <p class="subtitle">A LITTLE WORLD MADE FOR US</p>
+    <!-- ✏️ แก้ข้อความหน้าเปิดเว็บตรงนี้ -->
+    <p class="portal-caption">A LITTLE WORLD MADE FOR US</p>
 
-    <div class="portal"></div>
+    <div class="portalGlow">
+      <span class="portal-star">✦</span>
+    </div>
 
-    <h1 class="title">OUR LITTLE UNIVERSE</h1>
+    <p class="portal-text">SOMEWHERE IN OUR UNIVERSE</p>
 
-    <p class="subtitle">OIL ♡ FOWIN</p>
-
-    <p style="margin-top:16px; letter-spacing:3px;">
-      THREE YEARS, ONE UNIVERSE
-    </p>
-
-    <button class="glass-button" id="openDoor">
-      OPEN THE DOOR ✦
+    <button class="open-button" id="openDoor">
+      OPEN THE DOOR
     </button>
 
-    <p style="margin-top:30px; font-size:12px; opacity:.7;">
-      20 DECEMBER 2026
+    <p class="portal-footer">
+      A universe made just for us.
     </p>
 
   </main>
 
   <script>
-    const openButton = document.getElementById("openDoor");
-    const portalPage = document.getElementById("portalPage");
-
-    openButton.addEventListener("click", () => {
-      openButton.disabled = true;
-      portalPage.classList.add("leaving");
-
-      setTimeout(() => {
-        window.location.href = "home.html";
-      }, 1300);
+    document.getElementById("openDoor").addEventListener("click", function () {
+      window.location.href = "home.html";
     });
   </script>
 </body>
