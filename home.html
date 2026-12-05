@@ -1,1 +1,216 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Universe — OIL & FOWIN</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .universe-home {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      color: #e9c9e5;
+      letter-spacing: 5px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .main-heading {
+      color: #fff5ff;
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 6vw, 68px);
+      letter-spacing: 3px;
+      margin: 0;
+      text-shadow: 0 0 25px #e9c9ff;
+    }
+
+    .couple-name {
+      color: #f2cce8;
+      letter-spacing: 5px;
+      margin: 12px 0 4px;
+      font-size: 15px;
+    }
+
+    .anniversary-date {
+      color: #eee0f5;
+      letter-spacing: 3px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .photo-frame {
+      width: min(290px, 68vw);
+      aspect-ratio: 4 / 5;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 150px 150px 24px 24px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,.3), transparent 45%),
+        linear-gradient(145deg, #a88bb8, #49375f 65%, #29203f);
+      box-shadow: 0 0 35px rgba(231,196,255,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f8eafa;
+      margin: 4px 0 18px;
+      padding: 20px;
+      font-family: Georgia, serif;
+      letter-spacing: 2px;
+    }
+
+    .counter-title {
+      color: #e9c9e5;
+      letter-spacing: 3px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .counter {
+      display: flex;
+      justify-content: center;
+      gap: clamp(10px, 3vw, 25px);
+      color: white;
+      flex-wrap: wrap;
+    }
+
+    .counter-item strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: normal;
+    }
+
+    .counter-item span {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #d9c5e5;
+    }
+
+    .home-footer {
+      color: #d9c5e5;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      margin-top: 18px;
+    }
+
+    @media (max-height: 720px) {
+      .universe-home {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        gap: 4px;
+      }
+
+      .photo-frame {
+        width: min(210px, 35vh);
+        margin: 2px 0 10px;
+      }
+
+      .anniversary-date {
+        margin-bottom: 10px;
+      }
+
+      .home-footer {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="universe-home">
+
+    <!-- ✏️ แก้ข้อความหน้า HOME ได้ตรงนี้ -->
+    <div class="eyebrow">WELCOME TO OUR WORLD</div>
+
+    <h1 class="main-heading">OUR UNIVERSE</h1>
+
+    <div class="couple-name">OIL ♡ FOWIN</div>
+
+    <div class="anniversary-date">20 DECEMBER 2026</div>
+
+    <!-- พื้นที่รูปหลัก จะใส่รูปจริงในขั้นตอนเพิ่มรูป -->
+    <div class="photo-frame">
+      OUR LITTLE UNIVERSE
+    </div>
+
+    <div class="counter-title">OUR TIME TOGETHER</div>
+
+    <div class="counter">
+      <div class="counter-item">
+        <strong id="days">---</strong>
+        <span>DAYS</span>
+      </div>
+
+      <div class="counter-item">
+        <strong id="hours">--</strong>
+        <span>HOURS</span>
+      </div>
+
+      <div class="counter-item">
+        <strong id="minutes">--</strong>
+        <span>MINUTES</span>
+      </div>
+
+      <div class="counter-item">
+        <strong id="seconds">--</strong>
+        <span>SECONDS</span>
+      </div>
+    </div>
+
+    <div class="home-footer">
+      Three years, countless memories, one universe.
+    </div>
+
+  </main>
+
+  <script>
+    // วันเริ่มต้นความสัมพันธ์
+    const startDate = new Date(2023, 11, 20, 0, 0, 0);
+
+    function updateCounter() {
+      const now = new Date();
+      let difference = Math.max(0, now - startDate);
+
+      const days = Math.floor(difference / 86400000);
+      difference %= 86400000;
+
+      const hours = Math.floor(difference / 3600000);
+      difference %= 3600000;
+
+      const minutes = Math.floor(difference / 60000);
+      const seconds = Math.floor((difference % 60000) / 1000);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
