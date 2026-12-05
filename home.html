@@ -2,369 +2,374 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#30213f">
-  <title>Our Universe — OIL & FOWIN</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Universe | OIL ♡ FOWIN</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    html, body {
-      margin: 0;
-      width: 100%;
-      min-height: 100%;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      color: #fff5ff;
-      font-family: Georgia, serif;
-      background:
-        radial-gradient(ellipse at 50% 40%,
-          #80658e 0%, #51385f 48%, #251b38 100%);
-    }
+:root {
+  --pink: #f6dce9;
+  --lavender: #d9c9f3;
+  --white: #fffaff;
+  --muted: #e8dff3;
+}
 
-    .home {
-      min-height: 100vh;
-      min-height: 100svh;
-      padding: 24px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  color: var(--white);
+  font-family: "Prompt", sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(117, 91, 159, .45), transparent 48%),
+    radial-gradient(ellipse at 15% 15%, rgba(190, 135, 190, .20), transparent 35%),
+    linear-gradient(135deg, #17152f, #282044 52%, #17182f);
+}
 
-    .home::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(2px 2px at 12% 18%, white 70%, transparent),
-        radial-gradient(2px 2px at 80% 22%, white 70%, transparent),
-        radial-gradient(2px 2px at 24% 68%, white 70%, transparent),
-        radial-gradient(2px 2px at 88% 75%, white 70%, transparent),
-        radial-gradient(1.5px 1.5px at 52% 12%, white 70%, transparent),
-        radial-gradient(1.5px 1.5px at 65% 88%, white 70%, transparent);
-      opacity: .7;
-    }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .65;
+  background-image:
+    radial-gradient(2px 2px at 12% 20%, white 60%, transparent),
+    radial-gradient(1.5px 1.5px at 78% 15%, white 60%, transparent),
+    radial-gradient(2px 2px at 88% 72%, white 60%, transparent),
+    radial-gradient(1.5px 1.5px at 25% 82%, white 60%, transparent),
+    radial-gradient(2px 2px at 54% 9%, white 60%, transparent),
+    radial-gradient(1px 1px at 67% 54%, white 60%, transparent),
+    radial-gradient(1.5px 1.5px at 8% 58%, white 60%, transparent),
+    radial-gradient(2px 2px at 94% 38%, white 60%, transparent);
+  background-size: 350px 300px;
+}
 
-    .content {
-      width: min(100%, 850px);
-      position: relative;
-      z-index: 1;
-    }
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 94%);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: auto;
+  padding: 22px 0 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 
-    .eyebrow {
-      color: #e9c9e5;
-      font-size: 11px;
-      letter-spacing: 5px;
-      margin: 0 0 10px;
-    }
+.eyebrow {
+  color: #e8d9ff;
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
 
-    h1 {
-      font-size: clamp(38px, 6vw, 68px);
-      letter-spacing: 3px;
-      line-height: 1.1;
-      margin: 0;
-      text-shadow: 0 0 28px #e9c9ff;
-    }
+h1 {
+  font-family: "Itim", cursive;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.05;
+  font-weight: 400;
+  margin: 0;
+  text-shadow: 0 0 22px rgba(230, 198, 255, .5);
+}
 
-    .couple {
-      color: #f2cce8;
-      letter-spacing: 5px;
-      font-size: 14px;
-      margin: 10px 0 8px;
-    }
+.subtitle {
+  color: #f3ddeb;
+  font-size: clamp(12px, 2vw, 15px);
+  letter-spacing: 3px;
+  margin: 7px 0 5px;
+}
 
-    .date-label {
-      color: #e8c9e7;
-      letter-spacing: 4px;
-      font-size: 10px;
-      margin-bottom: 6px;
-    }
+.anniversary-date {
+  font-size: 13px;
+  color: #d9c9f3;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
 
-    .date {
-      color: #fff3ff;
-      font-size: clamp(19px, 3vw, 25px);
-      letter-spacing: 2px;
-      margin-bottom: 20px;
-      text-shadow: 0 0 15px rgba(255,220,255,.4);
-    }
+.photo-scene {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 4vw, 42px);
+  margin: 3px 0 13px;
+}
 
-    .photo-gallery {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: clamp(10px, 3vw, 28px);
-      margin: 0 auto 20px;
-    }
+.side-photo {
+  width: clamp(95px, 15vw, 155px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 18px;
+  padding: 5px;
+  background: rgba(255,255,255,.12);
+  box-shadow: 0 0 24px rgba(214, 181, 255, .18);
+}
 
-    .side-photo {
-      width: clamp(76px, 13vw, 125px);
-      aspect-ratio: 3 / 4;
-      border: 1px solid rgba(255,255,255,.65);
-      border-radius: 16px;
-      object-fit: cover;
-      box-shadow: 0 0 22px rgba(231,196,255,.3);
-    }
+.side-photo.left {
+  transform: rotate(-7deg);
+}
 
-    .main-photo {
-      width: clamp(150px, 25vw, 220px);
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border: 2px solid rgba(255,255,255,.85);
-      border-radius: 150px 150px 22px 22px;
-      padding: 5px;
-      background: rgba(255,255,255,.12);
-      box-shadow:
-        0 0 18px rgba(255,255,255,.35),
-        0 0 42px rgba(231,196,255,.4);
-    }
+.side-photo.right {
+  transform: rotate(7deg);
+}
 
-    .counter-title {
-      color: #e9c9e5;
-      letter-spacing: 4px;
-      font-size: 10px;
-      margin-bottom: 10px;
-    }
+.main-photo-wrap {
+  width: clamp(175px, 27vw, 285px);
+  aspect-ratio: 4 / 5;
+  padding: 7px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #fff1fa, #cbb7f1, #f5d7eb);
+  box-shadow:
+    0 0 18px rgba(242, 209, 255, .55),
+    0 0 55px rgba(170, 130, 220, .28);
+}
 
-    .counter {
-      display: flex;
-      justify-content: center;
-      gap: clamp(14px, 4vw, 35px);
-    }
+.main-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 19px;
+}
 
-    .counter-item strong {
-      display: block;
-      font-size: clamp(23px, 4vw, 36px);
-      font-weight: normal;
-      font-variant-numeric: tabular-nums;
-    }
+.photo-caption {
+  color: #e7d9f7;
+  font-family: "Itim", cursive;
+  font-size: 17px;
+  margin-top: 8px;
+}
 
-    .counter-item span {
-      display: block;
-      color: #dfcce9;
-      font-size: 9px;
-      letter-spacing: 2px;
-      margin-top: 3px;
-    }
+.counter-title {
+  color: #e9d8fa;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin: 3px 0 7px;
+}
 
-    .footer {
-      color: #e5d1eb;
-      font-style: italic;
-      font-size: 12px;
-      margin: 15px 0 10px;
-    }
+.counter {
+  display: flex;
+  justify-content: center;
+  gap: clamp(7px, 2vw, 18px);
+  margin-bottom: 17px;
+}
 
-    .heart {
-      color: #f3d5ed;
-      letter-spacing: 5px;
-      font-size: 14px;
-    }
+.time-box {
+  min-width: 58px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,.23);
+  border-radius: 12px;
+  background: rgba(255,255,255,.09);
+  backdrop-filter: blur(8px);
+}
 
-    .navigation {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 18px;
-    }
+.time-number {
+  display: block;
+  color: #fff3fc;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+}
 
-    .navigation a {
-      text-decoration: none;
-      color: #fff5ff;
-      border: 1px solid rgba(255,255,255,.4);
-      background: rgba(255,255,255,.09);
-      padding: 9px 15px;
-      border-radius: 30px;
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
+.time-label {
+  color: #d8c8eb;
+  font-size: 10px;
+}
 
-    .navigation a:hover {
-      background: rgba(255,255,255,.2);
-    }
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
 
-    @media (max-width: 480px) {
-      .home {
-        padding: 16px 10px;
-      }
+.navigation a {
+  text-decoration: none;
+  color: #fff8ff;
+  font-size: 12px;
+  padding: 9px 17px;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.09);
+  transition: .2s ease;
+}
 
-      .photo-gallery {
-        gap: 8px;
-      }
+.navigation a:hover {
+  background: rgba(226, 199, 255, .25);
+  box-shadow: 0 0 16px rgba(226, 199, 255, .3);
+}
 
-      .side-photo {
-        width: 20vw;
-      }
+.footer {
+  margin-top: 13px;
+  color: #bfb0d5;
+  font-family: "Itim", cursive;
+  font-size: 14px;
+}
 
-      .main-photo {
-        width: 39vw;
-      }
+@media (max-height: 760px) and (min-width: 601px) {
+  .page { padding-top: 12px; padding-bottom: 10px; }
+  h1 { font-size: 46px; }
+  .anniversary-date { margin-bottom: 9px; }
+  .photo-scene { margin: 0 0 7px; }
+  .main-photo-wrap { width: 205px; }
+  .side-photo { width: 112px; }
+  .counter { margin-bottom: 10px; }
+  .footer { margin-top: 7px; }
+}
 
-      .counter {
-        gap: 12px;
-      }
+@media (max-width: 600px) {
+  .page {
+    width: 94%;
+    padding: 26px 0 22px;
+  }
 
-      .counter-item strong {
-        font-size: 23px;
-      }
+  .eyebrow { letter-spacing: 3px; }
+  h1 { font-size: clamp(37px, 10vw, 50px); }
+  .subtitle { letter-spacing: 2px; }
 
-      .counter-item span {
-        font-size: 8px;
-      }
+  .photo-scene {
+    gap: 8px;
+    margin: 12px 0;
+  }
 
-      .navigation {
-        gap: 6px;
-      }
+  .side-photo {
+    width: clamp(65px, 19vw, 100px);
+    border-radius: 13px;
+    padding: 3px;
+  }
 
-      .navigation a {
-        padding: 8px 11px;
-        font-size: 9px;
-      }
-    }
+  .main-photo-wrap {
+    width: clamp(145px, 43vw, 210px);
+    border-radius: 19px;
+    padding: 5px;
+  }
 
-    @media (max-height: 720px) {
-      .home {
-        padding-top: 10px;
-        padding-bottom: 10px;
-      }
+  .main-photo { border-radius: 15px; }
 
-      .date {
-        margin-bottom: 10px;
-      }
+  .counter { gap: 6px; }
+  .time-box {
+    min-width: 0;
+    width: 65px;
+    padding: 8px 4px;
+  }
 
-      .photo-gallery {
-        margin-bottom: 12px;
-      }
+  .time-number { font-size: 19px; }
+  .navigation { gap: 7px; }
+  .navigation a { padding: 8px 12px; font-size: 11px; }
+}
 
-      .main-photo {
-        width: min(190px, 24svh);
-      }
-
-      .side-photo {
-        width: min(105px, 15svh);
-      }
-
-      .footer {
-        margin: 8px 0;
-      }
-
-      .navigation {
-        margin-top: 10px;
-      }
-    }
-  </style>
+@media (max-width: 360px) {
+  .side-photo { width: 59px; }
+  .main-photo-wrap { width: 138px; }
+  .time-box { width: 59px; }
+}
+</style>
 </head>
 
 <body>
-  <main class="home">
-    <section class="content">
+<main class="page">
 
-      <!-- ✏️ ข้อความหน้า HOME -->
-      <p class="eyebrow">THREE YEARS TOGETHER</p>
+  <div class="eyebrow">A little universe made for us</div>
 
-      <h1>OUR UNIVERSE</h1>
+  <h1>OIL ♡ FOWIN</h1>
 
-      <p class="couple">OIL ♡ FOWIN</p>
+  <div class="subtitle">3 YEARS TOGETHER</div>
 
-      <div class="date-label">OUR ANNIVERSARY</div>
-      <div class="date">20 ธันวาคม 2569</div>
+  <div class="anniversary-date">20 ธันวาคม 2569</div>
 
-      <!-- รูปจริงจากโฟลเดอร์ assets/images -->
-      <div class="photo-gallery">
+  <section class="photo-scene">
+    <img
+      class="side-photo left"
+      src="assets/images/memory65.jpg"
+      alt="Our memory"
+    >
 
-        <img
-          class="side-photo"
-          src="assets/images/memory65.jpg"
-          alt="Our memory">
+    <div class="main-photo-wrap">
+      <img
+        class="main-photo"
+        src="assets/images/memory61.jpg"
+        alt="Our favorite photo"
+      >
+    </div>
 
-        <img
-          class="main-photo"
-          src="assets/images/memory61.jpg"
-          alt="Our special memory">
+    <img
+      class="side-photo right"
+      src="assets/images/memory02.jpg"
+      alt="Our memory"
+    >
+  </section>
 
-        <img
-          class="side-photo"
-          src="assets/images/memory02.jpg"
-          alt="Our memory">
+  <div class="photo-caption">You are my favorite universe ✦</div>
 
-      </div>
+  <div class="counter-title">OUR TIME TOGETHER</div>
 
-      <div class="counter-title">OUR TIME TOGETHER</div>
+  <section class="counter">
+    <div class="time-box">
+      <span class="time-number" id="days">0</span>
+      <span class="time-label">DAYS</span>
+    </div>
 
-      <div class="counter">
-        <div class="counter-item">
-          <strong id="days">---</strong>
-          <span>DAYS</span>
-        </div>
+    <div class="time-box">
+      <span class="time-number" id="hours">00</span>
+      <span class="time-label">HOURS</span>
+    </div>
 
-        <div class="counter-item">
-          <strong id="hours">--</strong>
-          <span>HOURS</span>
-        </div>
+    <div class="time-box">
+      <span class="time-number" id="minutes">00</span>
+      <span class="time-label">MINUTES</span>
+    </div>
 
-        <div class="counter-item">
-          <strong id="minutes">--</strong>
-          <span>MINUTES</span>
-        </div>
+    <div class="time-box">
+      <span class="time-number" id="seconds">00</span>
+      <span class="time-label">SECONDS</span>
+    </div>
+  </section>
 
-        <div class="counter-item">
-          <strong id="seconds">--</strong>
-          <span>SECONDS</span>
-        </div>
-      </div>
+  <nav class="navigation">
+    <a href="memories.html">Our Memories</a>
+    <a href="letter.html">A Letter for You</a>
+    <a href="song.html">Our Song</a>
+  </nav>
 
-      <p class="footer">
-        Three years, countless memories, one universe.
-      </p>
+  <div class="footer">Every little moment, I choose you. ♡</div>
 
-      <div class="heart">✦ ♡ ✦</div>
+</main>
 
-      <!-- ลิงก์ไปหน้าต่าง ๆ -->
-      <nav class="navigation">
-        <a href="memories.html">OUR MEMORIES</a>
-        <a href="letter.html">OUR LETTER</a>
-        <a href="song.html">OUR SONG</a>
-      </nav>
+<script>
+function updateCounter() {
+  // วันเริ่มต้นความสัมพันธ์: 20 ธันวาคม 2566
+  const startDate = new Date(2023, 11, 20, 0, 0, 0);
+  const now = new Date();
 
-    </section>
-  </main>
+  let difference = Math.max(0, now - startDate);
 
-  <script>
-    // วันเริ่มต้นความสัมพันธ์ 20 ธันวาคม 2023
-    const startDate = new Date(2023, 11, 20, 0, 0, 0);
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
 
-    function updateCounter() {
-      const now = new Date();
-      let difference = Math.max(0, now - startDate);
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
 
-      const days = Math.floor(difference / 86400000);
-      difference %= 86400000;
+updateCounter();
+setInterval(updateCounter, 1000);
+</script>
 
-      const hours = Math.floor(difference / 3600000);
-      difference %= 3600000;
-
-      const minutes = Math.floor(difference / 60000);
-      const seconds = Math.floor((difference % 60000) / 1000);
-
-      document.getElementById("days").textContent = days;
-      document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-      document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-      document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
-    }
-
-    updateCounter();
-    setInterval(updateCounter, 1000);
-  </script>
 </body>
 </html>
