@@ -87,6 +87,49 @@
         transform: scale(1.08);
       }
     }
+    /* ปรับหน้าเปิดเว็บให้พอดีกับหน้าจอ */
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+.portal {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: clamp(12px, 2.5vh, 24px) 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 1.8vh, 18px);
+}
+
+/* ลดขนาดประตูให้สมดุลกับจอ */
+.portalGlow {
+  max-height: 48vh;
+  max-width: min(42vw, 380px);
+}
+
+/* ปรับหัวข้อให้ย่อขยายตามหน้าจอ */
+.portal h1 {
+  font-size: clamp(2rem, 6.5vw, 5rem);
+  line-height: 1.05;
+  margin: 0;
+  text-align: center;
+}
+
+/* ป้องกันข้อความและปุ่มดันหน้าให้ยาวเกินจอ */
+.portal p {
+  margin: 0;
+  text-align: center;
+}
+
+.portal button {
+  margin-top: clamp(8px, 1.5vh, 16px);
+}
   </style>
 </head>
 
